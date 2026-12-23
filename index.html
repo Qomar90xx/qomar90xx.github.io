@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- EDIT: Ganti judul & deskripsi sesuai nama Anda -->
+  <title>CV — Qomar | Curriculum Vitae</title>
+  <meta name="description" content="Curriculum Vitae dan portofolio daring Qomar." />
+  <meta property="og:title" content="CV — Qomar" />
+  <meta property="og:description" content="Ringkasan profil, pengalaman, pendidikan, dan proyek." />
+
+  <!-- Font modern dengan fallback font sistem -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --paper: #ffffff;
+      --surface: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --soft: #64748b;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --shadow: 0 12px 36px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #020617;
+      --paper: #0f172a;
+      --surface: #1e293b;
+      --text: #f1f5f9;
+      --muted: #cbd5e1;
+      --soft: #94a3b8;
+      --accent: #60a5fa;
+      --accent-soft: rgba(59, 130, 246, 0.14);
+      --border: #334155;
+      --shadow: 0 12px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent);
+    }
+
+    /* Bar tombol atas */
+    .toolbar {
+      max-width: 960px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .btn-primary {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: #ffffff;
+    }
+
+    html[data-theme="dark"] .btn-primary:hover {
+      color: #0f172a;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Kertas CV */
+    .cv-card {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    /* Header */
+    .cv-header {
+      padding: 36px 40px 28px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+      background: linear-gradient(135deg, var(--accent-soft) 0%, transparent 58%);
+    }
+
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 20px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+
+    html[data-theme="dark"] .avatar {
+      color: #0f172a;
+    }
+
+    .avatar-img {
+      object-fit: cover;
+      border: 2px solid var(--border);
+      background: var(--surface);
+    }
+
+    .identity h1 {
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .role {
+      font-size: 1.02rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 4px;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 6px;
+      max-width: 46ch;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 7px;
+      font-size: 0.87rem;
+      color: var(--muted);
+      min-width: 220px;
+    }
+
+    .contact-list li {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .contact-list svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* Isi 2 kolom */
+    .cv-body {
+      display: grid;
+      grid-template-columns: 1.75fr 1fr;
+      gap: 36px;
+      padding: 32px 40px 40px;
+    }
+
+    .section {
+      margin-bottom: 28px;
+      break-inside: avoid;
+    }
+
+    .section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--accent);
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .summary-text {
+      font-size: 0.94rem;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    /* Pengalaman & Proyek */
+    .timeline-item {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 20px;
+      border-left: 2px solid var(--border);
+      break-inside: avoid;
+    }
+
+    .timeline-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -6px;
+      top: 7px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--paper);
+    }
+
+    .item-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .item-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .item-date {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--soft);
+      white-space: nowrap;
+    }
+
+    .item-subtitle {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .item-list {
+      margin-top: 8px;
+      padding-left: 18px;
+      font-size: 0.89rem;
+      color: var(--muted);
+    }
+
+    .item-list li {
+      margin-bottom: 4px;
+    }
+
+    .project-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      break-inside: avoid;
+    }
+
+    .project-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .project-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .project-link {
+      display: inline-block;
+      margin-top: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .project-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Sidebar kanan */
+    .edu-item {
+      margin-bottom: 16px;
+      break-inside: avoid;
+    }
+
+    .edu-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-group {
+      margin-bottom: 14px;
+    }
+
+    .skill-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .skill-label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 7px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .plain-list {
+      list-style: none;
+      display: grid;
+      gap: 9px;
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    .plain-list strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .cv-footer {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--soft);
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    /* Responsif HP / tablet */
+    @media (max-width: 780px) {
+      body {
+        padding: 14px 10px 32px;
+      }
+
+      .cv-header {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 26px 22px 22px;
+      }
+
+      .identity {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .cv-body {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 24px 22px 28px;
+      }
+    }
+
+    /* Tata letak Cetak / PDF ukuran A4 */
+    @page {
+      size: A4;
+      margin: 12mm;
+    }
+
+    @media print {
+      :root,
+      html[data-theme="dark"] {
+        --bg: #ffffff;
+        --paper: #ffffff;
+        --surface: #f8fafc;
+        --text: #0f172a;
+        --muted: #334155;
+        --soft: #64748b;
+        --accent: #1d4ed8;
+        --accent-soft: #eff6ff;
+        --border: #cbd5e1;
+      }
+
+      body {
+        background: #ffffff;
+        padding: 0;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      .toolbar,
+      .cv-footer {
+        display: none !important;
+      }
+
+      .cv-card {
+        max-width: 100%;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .cv-header {
+        padding: 16px 0 18px;
+      }
+
+      .cv-body {
+        grid-template-columns: 1.7fr 1fr;
+        gap: 26px;
+        padding: 20px 0 0;
+      }
+
+      .project-link::after {
+        content: "";
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Tombol Aksi (otomatis tersembunyi saat dicetak / disimpan sebagai PDF) -->
+  <div class="toolbar">
+    <button type="button" class="btn" id="themeToggle" aria-label="Ganti tema warna">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79Z"></path>
+      </svg>
+      <span id="themeLabel">Mode Gelap</span>
+    </button>
+    <button type="button" class="btn btn-primary" onclick="window.print()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      <span>Cetak / Simpan PDF</span>
+    </button>
+  </div>
+
+  <main class="cv-card">
+    <!-- ==================== HEADER PROFIL ==================== -->
+    <header class="cv-header">
+      <div class="identity">
+        <!-- EDIT: Ganti huruf "Q" dengan inisial Anda.
+             Jika ingin memakai foto asli, unggah file foto.jpg ke repositori yang sama,
+             lalu ganti <div class="avatar"> menjadi:
+             <img src="foto.jpg" alt="Foto Profil Qomar" class="avatar avatar-img" /> -->
+        <div class="avatar" aria-hidden="true">Q</div>
+        <div>
+          <!-- EDIT: Nama lengkap & posisi yang dilamar -->
+          <h1>Qomar [Nama Belakang]</h1>
+          <p class="role">[Posisi Anda — mis. Web Developer / Staf Administrasi]</p>
+          <p class="tagline">
+            [Satu kalimat singkat tentang keunggulan utama Anda, mis. teliti, cepat beradaptasi, dan siap berkontribusi.]
+          </p>
+        </div>
+      </div>
+
+      <!-- EDIT: Kontak (hindari mencantumkan alamat rumah lengkap atau NIK karena repositori bersifat publik) -->
+      <ul class="contact-list">
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          <a href="mailto:nama.anda@email.com">nama.anda@email.com</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <span>+62 812-XXXX-XXXX</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>[Kota], Indonesia</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+          </svg>
+          <a href="https://github.com/Qomar90xx" target="_blank" rel="noopener noreferrer">github.com/Qomar90xx</a>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect width="4" height="12" x="2" y="9"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+          <a href="https://linkedin.com/in/username-anda" target="_blank" rel="noopener noreferrer">linkedin.com/in/username-anda</a>
+        </li>
+      </ul>
+    </header>
+
+    <!-- ==================== ISI UTAMA ==================== -->
+    <div class="cv-body">
+      <!-- KOLOM KIRI -->
+      <div>
+        <!-- EDIT: Ringkasan Diri -->
+        <section class="section">
+          <h2 class="section-title">Tentang Saya</h2>
+          <p class="summary-text">
+            [Tulis 2–3 kalimat singkat mengenai latar belakang pendidikan/pengalaman,
+            keahlian yang paling dikuasai, serta kontribusi yang ingin Anda berikan di posisi yang dituju.
+            Misalnya: "Lulusan [Jurusan] yang antusias di bidang [Bidang] dengan pengalaman mengerjakan
+            proyek [Jenis Proyek]. Terbiasa bekerja secara terstruktur, komunikatif dalam tim, dan fokus pada hasil."]
+          </p>
+        </section>
+
+        <!-- EDIT: Pengalaman Kerja / Magang / Organisasi -->
+        <section class="section">
+          <h2 class="section-title">Pengalaman Kerja</h2>
+
+          <article class="timeline-item">
+            <div class="item-header">
+              <h3 class="item-title">[Jabatan / Posisi]</h3>
+              <span class="item-date">[Bulan Tahun] – Sekarang</span>
+            </div>
+            <p class="item-subtitle">[Nama Perusahaan / Instansi] · [Kota]</p>
+            <ul class="item-list">
+              <li>[Tanggung jawab utama atau pencapaian terukur, mis. mengelola laporan harian dengan akurasi tinggi.]</li>
+              <li>[Pencapaian kedua, mis. mempercepat proses kerja sebesar X% dengan merapikan alur/template.]</li>
+              <li>[Kolaborasi tim atau penggunaan alat kerja tertentu.]</li>
+            </ul>
+          </article>
+
+          <article class="timeline-item">
+            <div class="item-header">
+              <h3 class="item-title">[Posisi Sebelumnya / Magang]</h3>
+              <span class="item-date">[Bulan Tahun] – [Bulan Tahun]</span>
+            </div>
+            <p class="item-subtitle">[Nama Perusahaan / Organisasi] · [Kota]</p>
+            <ul class="item-list">
+              <li>[Jelaskan tugas utama Anda secara ringkas dan padat.]</li>
+              <li>[Sertakan hasil nyata yang pernah Anda selesaikan selama berada di sana.]</li>
+            </ul>
+          </article>
+        </section>
+
+        <!-- EDIT: Proyek / Portofolio Pilihan -->
+        <section class="section">
+          <h2 class="section-title">Proyek Pilihan</h2>
+
+          <article class="project-card">
+            <div class="item-header">
+              <h3 class="item-title">[Nama Proyek 1]</h3>
+              <span class="item-date">2026</span>
+            </div>
+            <p class="project-desc">
+              [Ringkasan singkat mengenai masalah yang diselesaikan, alat/teknologi yang dipakai, dan hasilnya.]
+            </p>
+            <a class="project-link" href="https://github.com/Qomar90xx" target="_blank" rel="noopener noreferrer">
+              Lihat detail proyek →
+            </a>
+          </article>
+
+          <article class="project-card">
+            <div class="item-header">
+              <h3 class="item-title">[Nama Proyek 2]</h3>
+              <span class="item-date">2025</span>
+            </div>
+            <p class="project-desc">
+              [Ringkasan singkat proyek kedua, bisa berupa website, aplikasi, laporan riset, atau karya lain.]
+            </p>
+          </article>
+        </section>
+      </div>
+
+      <!-- KOLOM KANAN (SIDEBAR) -->
+      <aside>
+        <!-- EDIT: Pendidikan -->
+        <section class="section">
+          <h2 class="section-title">Pendidikan</h2>
+
+          <div class="edu-item">
+            <h3 class="item-title">[Nama Universitas / Sekolah]</h3>
+            <p class="item-subtitle">[Jenjang & Jurusan]</p>
+            <p class="item-date">[Tahun Masuk] – [Tahun Lulus] · IPK [X.XX/4.00]</p>
+          </div>
+        </section>
+
+        <!-- EDIT: Keahlian -->
+        <section class="section">
+          <h2 class="section-title">Keahlian</h2>
+
+          <div class="skill-group">
+            <p class="skill-label">Teknis / Perangkat</p>
+            <div class="tags">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Git &amp; GitHub</span>
+              <span class="tag">Microsoft Office</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <p class="skill-label">Soft Skills</p>
+            <div class="tags">
+              <span class="tag">Komunikasi</span>
+              <span class="tag">Kerja Tim</span>
+              <span class="tag">Manajemen Waktu</span>
+              <span class="tag">Problem Solving</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- EDIT: Sertifikasi & Pelatihan -->
+        <section class="section">
+          <h2 class="section-title">Sertifikasi</h2>
+          <ul class="plain-list">
+            <li>
+              <strong>[Nama Sertifikat / Kursus]</strong><br />
+              [Penyelenggara] · [Tahun]
+            </li>
+            <li>
+              <strong>[Nama Pelatihan / Workshop]</strong><br />
+              [Penyelenggara] · [Tahun]
+            </li>
+          </ul>
+        </section>
+
+        <!-- EDIT: Bahasa -->
+        <section class="section">
+          <h2 class="section-title">Bahasa</h2>
+          <ul class="plain-list">
+            <li><strong>Bahasa Indonesia</strong> — Fasih / Bahasa Ibu</li>
+            <li><strong>Bahasa Inggris</strong> — [Dasar / Menengah / Fasih]</li>
+          </ul>
+        </section>
+      </aside>
+    </div>
+
+    <footer class="cv-footer">
+      Diperbarui 2026 · Dibuat dengan HTML &amp; CSS di GitHub Pages
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          root.setAttribute("data-theme", "dark");
+          themeLabel.textContent = "Mode Terang";
+        } else {
+          root.removeAttribute("data-theme");
+          themeLabel.textContent = "Mode Gelap";
+        }
+      }
+
+      try {
+        const saved = localStorage.getItem("cv-theme");
+        if (saved === "dark" || saved === "light") {
+          applyTheme(saved);
+        }
+      } catch (err) {
+        // Abaikan jika browser memblokir penyimpanan lokal
+      }
+
+      toggleBtn.addEventListener("click", function () {
+        const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(nextTheme);
+        try {
+          localStorage.setItem("cv-theme", nextTheme);
+        } catch (err) {
+          // Abaikan jika browser memblokir penyimpanan lokal
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
